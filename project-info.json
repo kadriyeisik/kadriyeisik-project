@@ -1,0 +1,12 @@
+{
+    "name": "kadriyeisik-portfolio",
+    "version": "1.0.0",
+    "description": "Laravel Portfolio ve Blog Yönetim Sistemi",
+    "author": "Kadriye Işık",
+    "repository": {
+        "type": "git",
+        "url": "https://gitlab.com/kadriyeisik/kadriyeisik-project"
+    },
+    "keywords": ["laravel", "portfolio", "blog", "admin-panel"],
+    "license": "MIT"
+}
