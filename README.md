@@ -7,7 +7,38 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## Kadriye Portfolio - Deploy Trigger 16.07.2025
+## Laravel Portfolio Project
+
+Bu proje Kadriye'nin portfolio sitesi ve blog yönetim sistemidir.
+
+## Özellikler
+- ✅ Laravel 12 Backend
+- ✅ Blog CRUD işlemleri  
+- ✅ Admin paneli (şifre: admin123)
+- ✅ API endpoints (/api/blogs)
+- ✅ Portfolio frontend
+- ✅ Responsive tasarım
+
+## Kurulum
+```bash
+composer install
+php artisan migrate --seed
+php artisan serve
+```
+
+## Kullanım
+- Ana sayfa: http://localhost:8000
+- Admin panel: http://localhost:8000/admin
+- Blog API: http://localhost:8000/api/blogs
+
+## Dosya Yapısı
+```
+app/Http/Controllers/    # Laravel kontrolcüleri
+resources/views/         # Blade template dosyaları
+database/migrations/     # Veritabanı migration'ları
+public/                  # Frontend assets
+routes/                  # Route tanımları
+```
 
 ## About Laravel
 
