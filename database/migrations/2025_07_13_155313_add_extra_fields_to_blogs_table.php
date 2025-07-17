@@ -20,7 +20,7 @@ return new class extends Migration {
                 $table->boolean('status')->default(true);
             }
             if (!Schema::hasColumn('blogs', 'category_id')) {
-                $table->foreignId('category_id')->nullable()->constrained()->onDelete('set null');
+                $table->unsignedBigInteger('category_id')->nullable();
             }
         });
     }
@@ -28,9 +28,7 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('blogs', function (Blueprint $table) {
-            $table->dropColumn(['author', 'image', 'published_at', 'status']);
-            $table->dropForeign(['category_id']);
-            $table->dropColumn('category_id');
+            $table->dropColumn(['author', 'image', 'published_at', 'status', 'category_id']);
         });
     }
 };

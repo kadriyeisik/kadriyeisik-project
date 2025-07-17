@@ -22,3 +22,7 @@ Route::get('/', function () {
 
 // 📄 Blog detay – Frontend kullanıcı için
 Route::get('/blog/{id}', [BlogController::class, 'frontendShow'])->name('blog.show');
+
+// 🔌 API Routes - Blog verilerini JSON olarak getir
+Route::get('/api/blogs', [BlogController::class, 'apiIndex'])->name('api.blogs');
+Route::get('/api/blogs/{id}', [BlogController::class, 'apiShow'])->name('api.blog.show');
