@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
         // Blog verilerini ekle
         $this->call([
             BlogSeeder::class,
+            AdminSeeder::class,
         ]);
     }
 }

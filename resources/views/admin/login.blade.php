@@ -96,6 +96,15 @@
             text-align: center;
         }
         
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
         .back-link {
             text-align: center;
             margin-top: 20px;
@@ -114,24 +123,57 @@
 <body>
     <div class="login-container">
         <div class="login-header">
-            <h1>Admin Paneli</h1>
-            <p>Blog yönetimi için giriş yapın</p>
+            <h1>🔐 Admin Paneli</h1>
+            <p>Güvenli giriş için email ve şifrenizi girin</p>
         </div>
         
         @if(session('error'))
             <div class="error-message">
-                {{ session('error') }}
+                ❌ {{ session('error') }}
+            </div>
+        @endif
+        
+        @if(session('success'))
+            <div class="success-message">
+                ✅ {{ session('success') }}
+            </div>
+        @endif
+        
+        @if($errors->any())
+            <div class="error-message">
+                <ul style="margin: 0; padding-left: 20px;">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
         @endif
         
         <form method="POST" action="{{ route('admin.authenticate') }}">
             @csrf
+            
             <div class="form-group">
-                <label for="password">Şifre:</label>
-                <input type="password" id="password" name="password" required>
+                <label for="email">📧 Email Adresi:</label>
+                <input type="email" 
+                       id="email" 
+                       name="email" 
+                       value="{{ old('email') }}"
+                       placeholder="admin@example.com"
+                       required>
             </div>
             
-            <button type="submit" class="login-btn">Giriş Yap</button>
+            <div class="form-group">
+                <label for="password">🔑 Şifre:</label>
+                <input type="password" 
+                       id="password" 
+                       name="password" 
+                       placeholder="Şifrenizi girin"
+                       required>
+            </div>
+            
+            <button type="submit" class="login-btn">
+                🔓 Güvenli Giriş Yap
+            </button>
         </form>
         
         <div class="back-link">
